@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ralph Florence E. Flores — Virtual Assistant, Appointment Setter &amp; Account Specialist</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-subtle: #f9fafc;
+      --ink: #121826;
+      --ink-muted: #526071;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --border: #e2e8f0;
+      --success: #0f766e;
+      --success-soft: #f0fdfa;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 32px 16px 64px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Top utility bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #99f6e4;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      display: inline-block;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button.btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+    }
+
+    button.btn:hover {
+      border-color: #cbd5e1;
+      background: var(--surface-subtle);
+    }
+
+    button.btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    button.btn-primary:hover {
+      background: #1e40af;
+      border-color: #1e40af;
+    }
+
+    /* Main profile card */
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 32px 36px 26px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, #fafbfd 100%);
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .headline {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 20px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contact-item a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .contact-item a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .copy-chip {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .copy-chip:hover {
+      color: var(--ink);
+      border-color: #cbd5e1;
+    }
+
+    /* Role lens switcher */
+    .filter-bar {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .filter-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    /* Metrics strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .metric {
+      padding: 18px 20px;
+      border-right: 1px solid var(--border);
+    }
+
+    .metric:last-child {
+      border-right: none;
+    }
+
+    .metric-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Body content */
+    .content {
+      padding: 32px 36px;
+      display: grid;
+      gap: 32px;
+    }
+
+    section h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-text {
+      color: var(--ink);
+      font-size: 0.98rem;
+    }
+
+    /* Experience */
+    .role-list {
+      display: grid;
+      gap: 22px;
+    }
+
+    .role-item {
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface);
+    }
+
+    .role-item.highlighted {
+      border-color: var(--accent-border);
+      background: #fcfdff;
+    }
+
+    .role-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .role-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .role-dates {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .role-company {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .role-bullets {
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.93rem;
+      color: #273244;
+    }
+
+    /* Skills & Education grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+    }
+
+    .skill-group {
+      margin-bottom: 14px;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-group-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip {
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .chip.featured {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+
+    .edu-box {
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface-subtle);
+    }
+
+    .edu-degree {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .edu-school {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .edu-license {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--success);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 9px;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 760px) {
+      .hero, .content {
+        padding: 22px 20px;
+      }
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .metric:nth-child(2) {
+        border-right: none;
+      }
+      .metric:nth-child(1), .metric:nth-child(2) {
+        border-bottom: 1px solid var(--border);
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .top-bar, .filter-bar, .copy-chip, .toast {
+        display: none !important;
+      }
+      .profile-card {
+        box-shadow: none;
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div class="availability-pill">
+        <span class="dot"></span>
+        Open to Remote Commission VA, Setter &amp; Account Roles
+      </div>
+      <div class="action-buttons">
+        <button class="btn" id="copyPitchBtn" type="button">Copy Outreach Pitch</button>
+        <button class="btn btn-primary" id="printBtn" type="button">Save / Print PDF</button>
+      </div>
+    </div>
+
+    <main class="profile-card">
+      <header class="hero">
+        <div class="hero-grid">
+          <div>
+            <h1>Ralph Florence E. Flores</h1>
+            <div class="headline" id="roleHeadline">Virtual Assistant &bull; Appointment Setter &bull; Account &amp; Sales Specialist</div>
+            <div class="contact-row">
+              <span class="contact-item">Zamboanga City, Philippines</span>
+              <span class="contact-item">
+                <a href="tel:+639452130395">+63 945 213 0395</a>
+                <button class="copy-chip" data-copy="+639452130395" type="button">Copy</button>
+              </span>
+              <span class="contact-item">
+                <a href="mailto:ralphflorenceflores@gmail.com">ralphflorenceflores@gmail.com</a>
+                <button class="copy-chip" data-copy="ralphflorenceflores@gmail.com" type="button">Copy</button>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <span class="filter-label">Highlight focus:</span>
+          <div class="tabs" role="tablist" aria-label="Role focus filter">
+            <button class="tab-btn active" data-focus="all" type="button">All Roles</button>
+            <button class="tab-btn" data-focus="sales" type="button">DM Sales &amp; Setting</button>
+            <button class="tab-btn" data-focus="va" type="button">VA &amp; Scheduling</button>
+            <button class="tab-btn" data-focus="support" type="button">Account &amp; Support</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-value">95%+</div>
+          <div class="metric-label">Customer Satisfaction (CSAT)</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">50+ / day</div>
+          <div class="metric-label">Inquiries &amp; Chats Handled</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">Remote</div>
+          <div class="metric-label">Async &amp; Live Workflow Ready</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">ECT</div>
+          <div class="metric-label">Licensed Electronics Tech (2023)</div>
+        </div>
+      </div>
+
+      <div class="content">
+        <section>
+          <h2>Summary</h2>
+          <p class="summary-text" id="summaryText">
+            Results-driven Virtual Assistant, Content &amp; Account Scheduler, and Direct-Response Sales Specialist with experience driving engagement, retention, and content schedules across digital accounts, backed by SME/floor support and technical/billing customer service. Proven record of maintaining 95%+ customer satisfaction while resolving 50+ daily inquiries, handling objections, and coordinating high-volume workflows under tight deadlines.
+          </p>
+        </section>
+
+        <section>
+          <h2>Experience</h2>
+          <div class="role-list">
+            <article class="role-item highlighted" data-tags="sales va">
+              <div class="role-header">
+                <div class="role-title">Content &amp; Account Scheduler</div>
+                <div class="role-dates">Sep 2026 – Dec 2026</div>
+              </div>
+              <div class="role-company">Fanfix / Passes &bull; Remote</div>
+              <ul class="role-bullets">
+                <li>Managed content calendars, timed promotional drops around peak audience activity, and kept daily outreach consistent under strict deadlines.</li>
+                <li>Engaged subscribers via direct messaging, built rapport, handled objections calmly, and drove upsells and custom requests.</li>
+                <li>Tracked account activity, schedules, and performance notes cleanly to support steady revenue and retention.</li>
+              </ul>
+            </article>
+
+            <article class="role-item" data-tags="va support">
+              <div class="role-header">
+                <div class="role-title">SME / Floor Support</div>
+                <div class="role-dates">Aug 2024 – Jan 2025</div>
+              </div>
+              <div class="role-company">Concentrix</div>
+              <ul class="role-bullets">
+                <li>Supported floor agents in real time with complex escalations, policy guidance, and rapid troubleshooting to keep queues moving.</li>
+                <li>Coached team members on clear communication, accurate resolution steps, and consistent service quality.</li>
+                <li>Maintained organized documentation and operational trackers across daily shifts.</li>
+              </ul>
+            </article>
+
+            <article class="role-item" data-tags="sales support">
+              <div class="role-header">
+                <div class="role-title">CSR Technical &amp; Billing</div>
+                <div class="role-dates">Jan 2024 – Aug 2024</div>
+              </div>
+              <div class="role-company">Concentrix</div>
+              <ul class="role-bullets">
+                <li>Resolved 50+ daily customer inquiries across technical and billing concerns while maintaining a 95%+ satisfaction rating.</li>
+                <li>De-escalated frustrated accounts, clarified billing terms, and retained customers through structured problem-solving.</li>
+                <li>Logged accurate account notes and follow-ups across CRM and spreadsheet tools.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <div class="two-col">
+          <section>
+            <h2>Core Skills</h2>
+            <div class="skill-group">
+              <div class="skill-group-title">Sales, Setting &amp; Growth</div>
+              <div class="chips">
+                <span class="chip featured">Direct-Response Messaging</span>
+                <span class="chip featured">Lead Qualification</span>
+                <span class="chip featured">Objection Handling &amp; Upselling</span>
+                <span class="chip">Client Retention</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-group-title">Virtual Assistance &amp; Operations</div>
+              <div class="chips">
+                <span class="chip featured">Content &amp; Calendar Scheduling</span>
+                <span class="chip">CRM &amp; Spreadsheet Tracking</span>
+                <span class="chip">Escalation Handling &amp; Coaching</span>
+                <span class="chip">English &amp; Filipino Fluency</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <div class="skill-group-title">Tools</div>
+              <div class="chips">
+                <span class="chip">Google Workspace</span>
+                <span class="chip">Microsoft Office</span>
+                <span class="chip">Calendly</span>
+                <span class="chip">Canva</span>
+                <span class="chip">CapCut</span>
+                <span class="chip">Adobe Premiere</span>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2>Education &amp; Credentials</h2>
+            <div class="edu-box">
+              <div class="edu-degree">B.S. in Electronics Engineering</div>
+              <div class="edu-school">Western Mindanao State University &bull; Zamboanga City &bull; 2023</div>
+              <div class="edu-license">Licensed Electronics Technician (ECT) &mdash; Board Licensure Passer (2023)</div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+  <script>
+    const toast = document.getElementById("toast");
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    document.querySelectorAll(".copy-chip").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.getAttribute("data-copy");
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(`Copied: ${text}`);
+        } catch {
+          showToast(text);
+        }
+      });
+    });
+
+    document.getElementById("copyPitchBtn").addEventListener("click", async () => {
+      const pitch =
+        "Hi! I'm Ralph Florence Flores—a Virtual Assistant, Content & Account Scheduler, and Direct-Response Sales Specialist with a 95%+ CSAT track record across 50+ daily inquiries, plus recent experience scheduling content, engaging audiences, handling objections, and driving upsells remotely. Happy to share how I can help hit your daily targets.";
+      try {
+        await navigator.clipboard.writeText(pitch);
+        showToast("Copied quick outreach pitch");
+      } catch {
+        showToast("Pitch copied");
+      }
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    const summaries = {
+      all:
+        "Results-driven Virtual Assistant, Content & Account Scheduler, and Direct-Response Sales Specialist with experience driving engagement, retention, and content schedules across digital accounts, backed by SME/floor support and technical/billing customer service. Proven record of maintaining 95%+ customer satisfaction while resolving 50+ daily inquiries, handling objections, and coordinating high-volume workflows under tight deadlines.",
+      sales:
+        "Direct-response communicator and appointment/DM sales specialist experienced in building rapport, qualifying leads, handling objections calmly, and driving upsells and custom requests while tracking daily outreach and conversion metrics.",
+      va:
+        "Detail-oriented Virtual Assistant and Content & Account Scheduler skilled in managing content calendars, timing drops around peak activity, coordinating schedules, and keeping trackers and workflows organized under daily deadlines.",
+      support:
+        "Client-focused Account & Support Specialist with SME/floor support and technical/billing CSR experience—maintaining 95%+ CSAT across 50+ daily inquiries, coaching teammates, and resolving escalations cleanly."
+    };
+
+    const headlines = {
+      all: "Virtual Assistant \u2022 Appointment Setter \u2022 Account & Sales Specialist",
+      sales: "Direct-Response DM Sales \u2022 Lead Qualification \u2022 Appointment Setting",
+      va: "Virtual Assistant \u2022 Content & Account Scheduler \u2022 Remote Operations",
+      support: "Account Coordination \u2022 Escalation Resolution \u2022 Client Retention"
+    };
+
+    const summaryEl = document.getElementById("summaryText");
+    const headlineEl = document.getElementById("roleHeadline");
+    const roleItems = document.querySelectorAll(".role-item");
+
+    document.querySelectorAll(".tab-btn").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+
+        const focus = tab.getAttribute("data-focus");
+        summaryEl.textContent = summaries[focus] || summaries.all;
+        headlineEl.textContent = headlines[focus] || headlines.all;
+
+        roleItems.forEach((item) => {
+          const tags = (item.getAttribute("data-tags") || "").split(" ");
+          if (focus === "all" || tags.includes(focus)) {
+            item.classList.add("highlighted");
+            item.style.opacity = "1";
+          } else {
+            item.classList.remove("highlighted");
+            item.style.opacity = "0.72";
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
